@@ -1,3 +1,11 @@
+"""Submit randomized test responses to a Google Form using Playwright.
+
+The script opens Firefox visibly, fills the form with data generated from the
+configured names, submits five responses, and leaves the browser open for
+manual review until the user presses Enter. Use it only with forms and data
+for which you have permission to automate submissions.
+"""
+
 from playwright.sync_api import sync_playwright
 import random
 import time
@@ -7,26 +15,41 @@ FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfnC9VBk2iAjEirfiZBrSU3MPRb
 
 # Indian Names with Gender (Mixed Male & Female)
 INDIAN_NAMES = {
-    # "Arjun Nagrikar": "Male",
-    # "Priya Lanjewar": "Female",
-    # "Rohan Singh": "Male",
-    # "Neha Kuhikar": "Female",
-    # "Vikram Reddy": "Male",
-    "Anjali Desai": "Female",
-    "Karan Kumar": "Male",
-    "Shreya Verma": "Female",
-    "Nikhil Joshi": "Male",
-    "Pooja Chopra": "Female"
+    # "Kavita Jadhav": "Female",
+    # "Saurabh Wagh": "Male",
+    # "Pallavi Shinde": "Female",
+    # "Manish Borkar": "Male",
+    # "Swati Kulkarni": "Female",
+    # "Rohit Pawar": "Male",
+    # "Vaishnavi More": "Female",
+    # "Sachin Kapse": "Male",
+    # "Poonam Gaikwad": "Female",
+    # "Vishal Thakur": "Male",
+    # "Komal Bhosale": "Female",
+    # "Prasad Raut": "Male",
+    # "Riya Sawant": "Female",
+    # "Akash Waghmare": "Male",
+    # "Nikita Pande": "Female",
+    # "Siddhant Kharat": "Male",
+    # "Manisha Dhumal": "Female",
+    # "Abhishek Tiwari": "Male",
+    # "Swara Joshi": "Female",
+    # "Nitin Mahajan": "Male",
+    # "Sakina Shaikh": "Female",
+    # "Yogesh Shirole": "Male",
+    # "Madhuri Kumbhar": "Female",
+    # "Ritesh Bansode": "Male"
 }
 
-def generate_random_email(name):
-    """Generate random email based on name"""
+
+def generate_random_email(name: str) -> str:
+    """Return a unique-looking Gmail address derived from ``name``."""
     name_part = name.lower().replace(" ", "")
     random_num = random.randint(10000, 99999)
     return f"{name_part}{random_num}@gmail.com"
 
-def random_delay():
-    """Random delay between fields"""
+def random_delay() -> int:
+    """Return a random field delay in milliseconds for Playwright."""
     return random.randint(300, 800)
 
 with sync_playwright() as p:
